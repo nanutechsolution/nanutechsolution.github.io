@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PT Nanu Tech Solution logo mark">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset=".6" stop-color="#0E1B2C"/>
+      <stop offset="1" stop-color="#07272B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#FFFFFF" stroke-opacity=".05"/>
+    </pattern>
+    <clipPath id="clip"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#grid)"/>
+    <circle cx="256" cy="235" r="190" fill="url(#glow)"/>
+    <ellipse cx="256" cy="235" rx="185" ry="64" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="3" stroke-dasharray="4 12" transform="rotate(-8 256 235)"/>
+    <circle cx="73" cy="261" r="11" fill="#2DD4BF"/>
+    <circle cx="439" cy="209" r="9" fill="#FBBF24"/>
+    <ellipse cx="256" cy="372" rx="112" ry="16" fill="#000000" opacity=".35"/>
+    <polygon points="256,148 386,192 256,235 126,192" fill="#5EEAD4"/>
+    <polygon points="126,192 256,235 256,367 126,323" fill="#0E7490"/>
+    <polygon points="256,235 386,192 386,323 256,367" fill="#115E75"/>
+    <path d="M256 148V367M126 192l130 43 130-43" fill="none" stroke="#FFFFFF" stroke-opacity=".32" stroke-width="3"/>
+    <polygon points="256,180 294,192 256,204 218,192" fill="#CCFBF1" opacity=".55"/>
+    <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="2"/>
+  </g>
+</svg>

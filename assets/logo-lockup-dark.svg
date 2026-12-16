@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" width="1400" height="420" role="img" aria-label="PT Nanu Tech Solution">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12233A"/>
+      <stop offset="1" stop-color="#0A3640"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="60" width="300" height="300" rx="68" fill="url(#bg)"/>
+  <ellipse cx="174" cy="202" rx="128" ry="46" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="3" stroke-dasharray="4 10" transform="rotate(-8 174 202)"/>
+  <polygon points="174,138 282,174 174,210 66,174" fill="#5EEAD4"/>
+  <polygon points="66,174 174,210 174,282 66,246" fill="#0E7490"/>
+  <polygon points="174,210 282,174 282,246 174,282" fill="#115E75"/>
+  <polygon points="174,163 228,183 174,203 120,183" fill="#CCFBF1" opacity=".45"/>
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <text x="382" y="205" font-size="63" font-weight="800" letter-spacing=".5" fill="#F2F7FA">PT NANU TECH SOLUTION</text>
+    <text x="386" y="258" font-size="24" font-weight="600" letter-spacing="5" fill="#5EEAD4">FULL-STACK DEVELOPER · SUMBA, NTT</text>
+    <rect x="386" y="284" width="180" height="7" rx="3.5" fill="#2DD4BF"/>
+  </g>
+</svg>

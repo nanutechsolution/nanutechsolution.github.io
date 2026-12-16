@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT Nanu Tech Solution — Katalog Sistem Informasi</title>
+<meta name="description" content="Katalog produk PT Nanu Tech Solution: SIAKAD & sistem akademik, klinik/RS, sekolah, yayasan, dan POS UMKM berbasis Laravel. Berbasis di Sumba, NTT.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0B1220; --bg2:#0E1B2C; --card:#101E33; --line:rgba(148,197,210,.16);
+    --ink:#EDF4F8; --muted:#9FB3C8; --teal:#2DD4BF; --teal-dark:#0E7490;
+    --green:#10B981; --amber:#F59E0B; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:var(--teal)}
+  img{max-width:100%;height:auto}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.02em}
+  .brand img{width:40px;height:40px}
+  .navlinks{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+  .navlinks a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  .navlinks a:hover{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 24px rgba(16,185,129,.28)}
+  .btn-ghost{border-color:rgba(45,212,191,.5);color:#CCFBF1;background:transparent}
+  .hero{padding:38px 0 10px;text-align:center}
+  .hero .art{border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.12;margin:38px auto 10px;max-width:820px;text-wrap:balance}
+  .hero h1 .accent{color:var(--teal)}
+  .typing{font-family:Consolas,"Courier New",monospace;color:var(--teal);font-size:clamp(1rem,2.4vw,1.3rem);min-height:1.6em}
+  .typing::after{content:"▋";animation:blink 1s steps(1) infinite;color:var(--teal)}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.lead{color:var(--muted);max-width:760px;margin:14px auto 26px;font-size:1.08rem}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:34px 0 8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 26px;min-width:150px}
+  .stat b{display:block;font-size:1.7rem;color:var(--teal)}
+  .stat span{color:var(--muted);font-size:.9rem}
+  section{padding:52px 0 8px}
+  h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 26px;max-width:720px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .card{background:linear-gradient(180deg,var(--card),#0D1A2B);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px}
+  .card:hover{border-color:rgba(45,212,191,.45)}
+  .card h3{margin:0;font-size:1.22rem}
+  .card p{margin:0;color:var(--muted);flex:1}
+  .pill{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#062A2E;background:var(--teal);border-radius:999px;padding:4px 11px}
+  .pill.amber{background:var(--amber);color:#2A1602}
+  .pill.blue{background:#38BDF8;color:#04222E}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;min-height:62px;align-content:flex-start}
+  .tag{font-size:.76rem;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px}
+  .card .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .mini{font-size:.88rem;padding:9px 16px}
+  .btn-outline{border-color:var(--line);color:var(--ink);background:transparent}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .step b.num{color:var(--teal);font-size:1.5rem;display:block}
+  .step p{color:var(--muted);margin:6px 0 0;font-size:.93rem}
+  details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;padding:12px 0}
+  details p{color:var(--muted)}
+  .contact{text-align:center}
+  .contact img.lockup{width:min(560px,86vw);margin-bottom:8px}
+  footer{border-top:1px solid var(--line);margin-top:64px;padding:26px 0 34px;color:var(--muted);font-size:.9rem;text-align:center}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{transition:none;opacity:1;transform:none}
+    .typing::after{animation:none}
+    .btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="assets/logo-mark.svg" alt="Logo PT Nanu Tech Solution">PT Nanu Tech Solution</a>
+    <nav class="navlinks" aria-label="Navigasi utama">
+      <a href="#produk">Produk</a><a href="#layanan">Layanan</a><a href="#cara-kerja">Cara Kerja</a><a href="#studi-kasus">Studi Kasus</a><a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="art"><img src="assets/hero.svg" alt="Ilustrasi 3D PT Nanu Tech Solution" width="1200" height="420"></div>
+    <h1>Sistem informasi yang <span class="accent">dipakai setiap hari</span>, bukan sekadar dipamerkan</h1>
+    <p class="typing" id="typing" aria-live="polite">Full-Stack Developer (Laravel)</p>
+    <p class="lead">Kami membangun sistem untuk kampus, rumah sakit/klinik, sekolah, yayasan, desa, dan UMKM: dari analisis kebutuhan, perancangan, pengembangan, sampai pendampingan penggunaan.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#produk">Lihat Produk</a>
+      <a class="btn btn-ghost" href="https://wa.me/6287750124895" target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-ghstat="public_repos">61</span></b><span>Repository Publik</span></div>
+      <div class="stat"><b>978</b><span>Kontribusi Setahun Terakhir</span></div>
+      <div class="stat"><b><span data-ghstat="followers">4</span></b><span>Pengikut GitHub</span></div>
+      <div class="stat"><b>Sumba</b><span>Berbasis di NTT, Melayani Remote</span></div>
+    </div>
+  </div>
+
+  <section id="produk" class="wrap">
+    <h2>Katalog Produk</h2>
+    <p class="sub">Empat produk unggulan yang dapat dilihat langsung di GitHub, lengkap dengan dokumentasi dan cara menjalankannya.</p>
+    <div class="grid">
+      <article class="card reveal">
+        <span class="pill">Pendidikan</span>
+        <h3>SekolahKita</h3>
+        <p>SaaS manajemen sekolah untuk yayasan multi-sekolah: SPP &amp; pembayaran online, data induk &amp; impor Excel, presensi + WhatsApp, nilai &amp; rapor PDF, portal orang tua, dan langganan terkelola.</p>
+        <div class="tags"><span class="tag">Laravel 13</span><span class="tag">Filament 5</span><span class="tag">Pest</span><span class="tag">SaaS</span></div>
+        <div class="row"><a class="btn btn-outline mini" href="https://github.com/nanutechsolution/sekolahkita" target="_blank" rel="noopener">Lihat di GitHub</a><a class="btn btn-primary mini" href="https://wa.me/6287750124895" target="_blank" rel="noopener">Tanya Produk</a></div>
+      </article>
+      <article class="card reveal">
+        <span class="pill blue">Kesehatan</span>
+        <h3>KlinikKu</h3>
+        <p>Loket antrean klinik dan catatan kunjungan pasien. Ringan, cukup satu perintah untuk menjalankan, cocok untuk klinik dan fasilitas kesehatan kecil yang butuh antrean tertib tanpa server mahal.</p>
+        <div class="tags"><span class="tag">PHP 8.4</span><span class="tag">SQLite</span><span class="tag">Tanpa Framework</span><span class="tag">MIT</span></div>
+        <div class="row"><a class="btn btn-outline mini" href="https://github.com/nanutechsolution/klinikku" target="_blank" rel="noopener">Lihat di GitHub</a><a class="btn btn-primary mini" href="https://wa.me/6287750124895" target="_blank" rel="noopener">Tanya Produk</a></div>
+      </article>
+      <article class="card reveal">
+        <span class="pill amber">Yayasan</span>
+        <h3>Marta Care System</h3>
+        <p>Sistem yayasan lengkap: akuntansi double-entry, aplikasi lapangan PWA yang bekerja offline, portal mitra/donatur, dan website publik. Dibangun untuk Yayasan Marta Peduli Sumba.</p>
+        <div class="tags"><span class="tag">Laravel 13</span><span class="tag">Filament 5</span><span class="tag">PWA Offline</span></div>
+        <div class="row"><a class="btn btn-outline mini" href="https://github.com/nanutechsolution/marta-care-system" target="_blank" rel="noopener">Lihat di GitHub</a><a class="btn btn-primary mini" href="https://wa.me/6287750124895" target="_blank" rel="noopener">Tanya Produk</a></div>
+      </article>
+      <article class="card reveal">
+        <span class="pill">UMKM</span>
+        <h3>KasirKu UMKM</h3>
+        <p>Kasir digital untuk warung, toko, dan UMKM: penjualan, stok, piutang, shift kasir, loyalitas, keuangan, dan laporan. Berjalan di perangkat sederhana dengan data tersimpan lokal.</p>
+        <div class="tags"><span class="tag">PHP 8.4</span><span class="tag">SQLite</span><span class="tag">POS</span><span class="tag">MIT</span></div>
+        <div class="row"><a class="btn btn-outline mini" href="https://github.com/nanutechsolution/kasirku-umkm" target="_blank" rel="noopener">Lihat di GitHub</a><a class="btn btn-primary mini" href="https://wa.me/6287750124895" target="_blank" rel="noopener">Tanya Produk</a></div>
+      </article>
+    </div>
+    <p class="sub" style="margin-top:22px">Produk lain: <a href="https://github.com/nanutechsolution/siakad-mahasiswa">SIAKAD</a> · <a href="https://github.com/nanutechsolution/sumba-church">Sumba Church</a> · <a href="https://github.com/nanutechsolution/sumba-stay-pms">Sumba Stay PMS</a> · <a href="https://github.com/nanutechsolution/helpdeskku">HelpdeskKu</a> · <a href="https://github.com/nanutechsolution/hris-karyawan">HRIS Karyawan</a> · <a href="https://github.com/nanutechsolution/desa-digital">Administrasi Desa</a></p>
+  </section>
+
+  <section id="layanan" class="wrap">
+    <h2>Layanan</h2>
+    <p class="sub">Dari sistem inti institusi sampai aplikasi bisnis dan pendampingan IT.</p>
+    <div class="grid">
+      <div class="card reveal"><h3>SIAKAD &amp; Sekolah</h3><p>Mahasiswa/siswa, KRS, kelas, nilai, presensi, SPP, dan hak akses berbasis peran untuk admin, prodi/fakultas, dosen/guru, dan orang tua.</p></div>
+      <div class="card reveal"><h3>Klinik &amp; Rumah Sakit</h3><p>Pendaftaran dan antrean pasien, catatan kunjungan, kasir, laporan keuangan, dan dashboard operasional.</p></div>
+      <div class="card reveal"><h3>Admin Panel &amp; Dashboard</h3><p>Panel Filament/Livewire dengan laporan tertib, ekspor PDF/Excel, dan kontrol akses yang aman.</p></div>
+      <div class="card reveal"><h3>Aplikasi Bisnis &amp; POS</h3><p>Kasir, inventaris, pembelian/supplier, shift, piutang, dan laporan, termasuk mode offline-first PWA.</p></div>
+      <div class="card reveal"><h3>Pendampingan IT</h3><p>Konsultasi sistem, maintenance, pengembangan lanjutan, dan pengelolaan jaringan MikroTik untuk kampus dan klinik.</p></div>
+      <div class="card reveal"><h3>Platform Institusi</h3><p>Yayasan, desa, gereja, HRIS, perpustakaan, aset/inventaris, dan helpdesk. Dibangun mengikuti alur kerja Anda, bukan dipaksakan ke template.</p></div>
+    </div>
+  </section>
+
+  <section id="cara-kerja" class="wrap">
+    <h2>Cara Kerja</h2>
+    <p class="sub">Proses yang sama untuk kampus, klinik, maupun UMKM, transparan di setiap tahap.</p>
+    <div class="steps">
+      <div class="step reveal"><b class="num">01</b><strong>Konsultasi &amp; Analisis</strong><p>Menggali kebutuhan, alur proses, dan siapa saja penggunanya.</p></div>
+      <div class="step reveal"><b class="num">02</b><strong>Perancangan</strong><p>Struktur data, hak akses, dan rancangan antarmuka sebelum menulis kode.</p></div>
+      <div class="step reveal"><b class="num">03</b><strong>Pengembangan</strong><p>Backend, panel admin, dan pengujian bertahap yang bisa Anda lihat progresnya.</p></div>
+      <div class="step reveal"><b class="num">04</b><strong>Uji Coba &amp; Pelatihan</strong><p>Validasi bersama pengguna nyata dan pendampingan pemakaian.</p></div>
+      <div class="step reveal"><b class="num">05</b><strong>Go-Live &amp; Maintenance</strong><p>Deployment, monitoring, dan pengembangan lanjutan sesuai kebutuhan.</p></div>
+    </div>
+  </section>
+
+  <section id="studi-kasus" class="wrap">
+    <h2>Studi Kasus</h2>
+    <p class="sub">Ringkasan pendekatan kami pada tiga jenis institusi. Versi lengkap: <a href="CASE-STUDIES.md">CASE-STUDIES.md</a>.</p>
+    <details class="reveal"><summary>Sistem Akademik Kampus (SIAKAD)</summary><p><strong>Masalah:</strong> data mahasiswa, KRS, dan nilai tersebar di berkas terpisah dengan hak akses yang tidak jelas. <strong>Solusi:</strong> sistem terpusat dengan peran Admin, Prodi/Fakultas, Dosen, dan Mahasiswa; modul KRS, kelas, dan penilaian terstruktur untuk dikembangkan jangka panjang. Demi keamanan data institusi, repositori aslinya bersifat privat. Tersedia <a href="https://github.com/nanutechsolution/siakad-demo">showcase demo</a> sebagai gambaran arsitektur dan modulnya.</p></details>
+    <details class="reveal"><summary>Klinik: Antrean &amp; Kunjungan Pasien</summary><p><strong>Masalah:</strong> antrean manual rawan ricuh dan catatan kunjungan sulit ditelusuri. <strong>Solusi:</strong> KlinikKu, loket antrean digital dan catatan kunjungan dalam satu aplikasi ringan berbasis PHP + SQLite yang bisa berjalan tanpa server mahal.</p></details>
+    <details class="reveal"><summary>Yayasan: Keuangan, Donatur, dan Pekerja Lapangan</summary><p><strong>Masalah:</strong> pencatatan keuangan yayasan, donatur, dan laporan kegiatan lapangan yang tersebar. <strong>Solusi:</strong> MARTA Care System dengan akuntansi double-entry, portal mitra/donatur, dan aplikasi PWA offline untuk tim lapangan, dibangun untuk Yayasan Marta Peduli Sumba.</p></details>
+  </section>
+
+  <section id="kontak" class="wrap contact">
+    <img class="lockup" src="assets/logo-lockup-dark.svg" alt="PT Nanu Tech Solution">
+    <h2>Mulai dari Konsultasi</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Ceritakan kebutuhan sistem Anda. Kami bantu petakan modul, alur, dan perkiraan biayanya sebelum Anda memutuskan.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://wa.me/6287750124895" target="_blank" rel="noopener">WhatsApp +62 877-5012-4895</a>
+      <a class="btn btn-ghost" href="mailto:ranusate151126@gmail.com">ranusate151126@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ranus-ate" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/nanutechsolution" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> PT Nanu Tech Solution · Sumba, NTT · Melayani project remote di seluruh Indonesia<br>“Sistem yang baik bukan yang kompleks, tapi yang dipakai setiap hari tanpa keluhan.”</div>
+</footer>
+
+<script>
+(function(){
+  // Typing effect
+  var phrases = ["Full-Stack Developer (Laravel)", "Laravel | Livewire | Filament", "Sistem Akademik | Klinik | UMKM", "Dari backend sampai UI/UX"];
+  var el = document.getElementById('typing');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && el) {
+    var pi = 0, ci = 0, deleting = false;
+    function tick(){
+      var word = phrases[pi];
+      el.textContent = word.slice(0, ci);
+      if (!deleting) {
+        if (ci < word.length) { ci++; setTimeout(tick, 55); }
+        else { deleting = true; setTimeout(tick, 1700); }
+      } else {
+        if (ci > 0) { ci--; setTimeout(tick, 28); }
+        else { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(tick, 350); }
+      }
+    }
+    tick();
+  }
+  // Live GitHub stats (progressive enhancement, fallback to static numbers)
+  fetch('https://api.github.com/users/nanutechsolution')
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(u){
+      if (!u) return;
+      document.querySelectorAll('[data-ghstat]').forEach(function(n){
+        var k = n.getAttribute('data-ghstat');
+        if (typeof u[k] === 'number') n.textContent = u[k];
+      });
+    }).catch(function(){});
+  // Reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, {threshold: 0.12});
+    items.forEach(function(n){ io.observe(n); });
+  } else {
+    items.forEach(function(n){ n.classList.add('visible'); });
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

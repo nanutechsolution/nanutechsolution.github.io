@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Nanu — Full-Stack Developer</title>
+  <desc id="desc">Animated isometric hero with orbiting satellites, floating cubes and tech chips around the name Nanu.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset=".55" stop-color="#0E1B2C"/>
+      <stop offset="1" stop-color="#07272B"/>
+      <animate attributeName="x1" values="0;0.25;0" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="1;0.8;1" dur="12s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".42" r=".85">
+      <stop offset=".62" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".34"/>
+    </radialGradient>
+    <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F4F8FB"/>
+      <stop offset="1" stop-color="#BFE8E1"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#FFFFFF" stroke-opacity=".045"/>
+    </pattern>
+    <path id="orbitPath" d="M655 192 a225 78 0 1 1 450 0 a225 78 0 1 1 -450 0" fill="none"/>
+    <clipPath id="frame"><rect x="0" y="0" width="1200" height="420" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="420" fill="url(#bg)"/>
+    <rect width="1200" height="420" fill="url(#grid)"/>
+
+    <!-- ambient glows -->
+    <circle cx="880" cy="190" r="260" fill="url(#glow)">
+      <animate attributeName="opacity" values="1;.72;1" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="120" cy="350" r="190" fill="url(#glow)" opacity=".55">
+      <animate attributeName="opacity" values=".55;.35;.55" dur="7s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- perspective floor -->
+    <g transform="translate(610 268) skewX(-16)" opacity=".5">
+      <g stroke="#2DD4BF" stroke-opacity=".16">
+        <path d="M0 0H620M0 22H620M0 44H620M0 66H620"/>
+        <path d="M70 0V66M170 0V66M270 0V66M370 0V66M470 0V66M570 0V66"/>
+      </g>
+      <rect x="0" y="0" width="620" height="2" fill="#2DD4BF" opacity=".45">
+        <animate attributeName="y" values="0;62;0" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".5;.12;.5" dur="6s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- particles -->
+    <g fill="#FFFFFF">
+      <circle cx="90" cy="300" r="2.4" opacity=".7"><animate attributeName="cy" values="300;278;300" dur="4.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;.25;.7" dur="4.5s" repeatCount="indefinite"/></circle>
+      <circle cx="180" cy="250" r="1.7" fill="#2DD4BF"><animate attributeName="cy" values="250;230;250" dur="5.5s" begin="-2s" repeatCount="indefinite"/></circle>
+      <circle cx="300" cy="322" r="2" fill="#FBBF24"><animate attributeName="cy" values="322;300;322" dur="4s" begin="-1s" repeatCount="indefinite"/></circle>
+      <circle cx="455" cy="258" r="1.6" opacity=".6"><animate attributeName="cy" values="258;242;258" dur="6s" begin="-3s" repeatCount="indefinite"/></circle>
+      <circle cx="548" cy="332" r="2.2" fill="#2DD4BF"><animate attributeName="cy" values="332;314;332" dur="5s" begin="-1.5s" repeatCount="indefinite"/></circle>
+      <circle cx="560" cy="268" r="1.5" opacity=".55"><animate attributeName="cy" values="268;250;268" dur="4.2s" begin="-0.7s" repeatCount="indefinite"/></circle>
+      <circle cx="640" cy="110" r="2" fill="#2DD4BF"><animate attributeName="cy" values="110;92;110" dur="5.2s" begin="-2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="760" cy="76" r="1.6" opacity=".65"><animate attributeName="cy" values="76;60;76" dur="4.8s" begin="-1.2s" repeatCount="indefinite"/></circle>
+      <circle cx="1080" cy="86" r="2.1" fill="#FBBF24"><animate attributeName="cy" values="86;68;86" dur="5.8s" begin="-3.2s" repeatCount="indefinite"/></circle>
+      <circle cx="1130" cy="250" r="1.7" opacity=".6"><animate attributeName="cy" values="250;232;250" dur="4.6s" begin="-0.9s" repeatCount="indefinite"/></circle>
+      <circle cx="1020" cy="330" r="2.3" fill="#2DD4BF"><animate attributeName="cy" values="330;310;330" dur="5.4s" begin="-2s" repeatCount="indefinite"/></circle>
+      <circle cx="700" cy="252" r="1.5" opacity=".5"><animate attributeName="cy" values="252;236;252" dur="3.8s" begin="-1.8s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <!-- back waves -->
+    <g opacity=".5">
+      <path d="M0 372 C75 344 150 400 225 372 S375 344 450 372 S600 344 675 372 S825 344 900 372 S1050 344 1125 372 S1275 344 1350 372 S1500 344 1575 372 S1725 344 1800 372 L1800 420 L0 420 Z" fill="#14B8A6" fill-opacity=".13">
+        <animateTransform attributeName="transform" type="translate" values="0 0;-450 0" dur="11s" repeatCount="indefinite"/>
+      </path>
+      <path d="M0 392 C75 368 150 416 225 392 S375 368 450 392 S600 368 675 392 S825 368 900 392 S1050 368 1125 392 S1275 368 1350 392 S1500 368 1575 392 S1725 368 1800 392 L1800 420 L0 420 Z" fill="#0EA5B7" fill-opacity=".18">
+        <animateTransform attributeName="transform" type="translate" values="-225 0;225 0" dur="14s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- giant code watermark behind cube -->
+    <text x="880" y="232" text-anchor="middle" font-family="Consolas, monospace" font-size="128" font-weight="700" fill="#FFFFFF" opacity=".05" transform="rotate(-8 880 192)">&lt;/&gt;</text>
+
+    <!-- orbit rings + satellites -->
+    <use href="#orbitPath" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="1.4" stroke-dasharray="3 8" fill="none">
+      <animate attributeName="stroke-opacity" values=".22;.34;.22" dur="6s" repeatCount="indefinite"/>
+    </use>
+    <ellipse cx="880" cy="192" rx="182" ry="58" fill="none" stroke="#2DD4BF" stroke-opacity=".20" stroke-width="1.2" stroke-dasharray="10 12">
+      <animateTransform attributeName="transform" type="rotate" additive="sum" values="0 880 192;3 880 192;0 880 192;-3 880 192;0 880 192" dur="16s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle r="7" fill="#2DD4BF">
+      <animateMotion dur="8s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion>
+      <animate attributeName="r" values="6;8;6" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="5.5" fill="#FBBF24">
+      <animateMotion dur="8s" begin="-4s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion>
+    </circle>
+
+    <!-- small cubes (depth layers) -->
+    <g opacity=".85">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur="5s" begin="-2s" repeatCount="indefinite"/>
+      <polygon points="708,84 734,99 708,114 682,99" fill="#FCD34D"/>
+      <polygon points="682,99 708,114 708,144 682,129" fill="#B45309"/>
+      <polygon points="708,114 734,99 734,129 708,144" fill="#D97706"/>
+    </g>
+    <g opacity=".8">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="4.2s" begin="-1s" repeatCount="indefinite"/>
+      <polygon points="1046,272 1068,285 1046,298 1024,285" fill="#5EEAD4"/>
+      <polygon points="1024,285 1046,298 1046,326 1024,313" fill="#0E7490"/>
+      <polygon points="1046,298 1068,285 1068,313 1046,326" fill="#155E75"/>
+    </g>
+    <g opacity=".65">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="3.6s" begin="-0.5s" repeatCount="indefinite"/>
+      <polygon points="1012,84 1030,94 1012,104 994,94" fill="#7DD3FC"/>
+      <polygon points="994,94 1012,104 1012,124 994,114" fill="#0369A1"/>
+      <polygon points="1012,104 1030,94 1030,114 1012,124" fill="#075985"/>
+    </g>
+
+    <!-- hero cube -->
+    <ellipse cx="880" cy="256" rx="84" ry="13" fill="#000000" opacity=".38">
+      <animate attributeName="rx" values="84;66;84" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".38;.24;.38" dur="4s" repeatCount="indefinite"/>
+    </ellipse>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -13;0 0" dur="4s" repeatCount="indefinite"/>
+      <polygon points="880,136 956,180 880,224 804,180" fill="#5EEAD4"/>
+      <polygon points="804,180 880,224 880,314 804,270" fill="#0E7490"/>
+      <polygon points="880,224 956,180 956,270 880,314" fill="#115E75"/>
+      <path d="M880 136V314M804 180l76 44 76-44M880 224v90" fill="none" stroke="#FFFFFF" stroke-opacity=".30" stroke-width="1.6"/>
+      <polygon points="880,157 927,184 880,211 833,184" fill="#CCFBF1" opacity=".85">
+        <animate attributeName="opacity" values=".85;.45;.85" dur="3s" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+
+    <!-- floating tech chips -->
+    <g font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700">
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="4.6s" repeatCount="indefinite"/>
+        <rect x="718" y="58" width="128" height="36" rx="18" fill="#0C1D2D" fill-opacity=".92" stroke="#2DD4BF" stroke-opacity=".55"/>
+        <circle cx="738" cy="76" r="6" fill="#FF2D20"/><text x="752" y="81" fill="#E6F4F1">Laravel</text></g>
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -11;0 0" dur="5.2s" begin="-1.6s" repeatCount="indefinite"/>
+        <rect x="985" y="132" width="132" height="36" rx="18" fill="#0C1D2D" fill-opacity=".92" stroke="#F59E0B" stroke-opacity=".55"/>
+        <circle cx="1006" cy="150" r="6" fill="#FDAA00"/><text x="1020" y="155" fill="#E6F4F1">Filament</text></g>
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="4.1s" begin="-0.8s" repeatCount="indefinite"/>
+        <rect x="955" y="318" width="150" height="36" rx="18" fill="#0C1D2D" fill-opacity=".92" stroke="#38BDF8" stroke-opacity=".55"/>
+        <circle cx="976" cy="336" r="6" fill="#38B2AC"/><text x="990" y="341" fill="#E6F4F1">Tailwind</text></g>
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="5s" begin="-2.6s" repeatCount="indefinite"/>
+        <rect x="640" y="252" width="120" height="36" rx="18" fill="#0C1D2D" fill-opacity=".92" stroke="#60A5FA" stroke-opacity=".55"/>
+        <circle cx="661" cy="270" r="6" fill="#4479A1"/><text x="675" y="275" fill="#E6F4F1">MySQL</text></g>
+    </g>
+
+    <!-- left copy -->
+    <g font-family="'Segoe UI', Arial, sans-serif">
+      <g>
+        <animate attributeName="opacity" values="0;1" dur="0.9s" fill="freeze"/>
+        <animateTransform attributeName="transform" type="translate" values="0 16;0 0" dur="0.9s" fill="freeze"/>
+        <rect x="58" y="66" width="258" height="34" rx="17" fill="#2DD4BF" fill-opacity=".10" stroke="#2DD4BF" stroke-opacity=".55"/>
+        <circle cx="80" cy="83" r="5" fill="#2DD4BF"><animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
+        <text x="96" y="88" font-size="13.5" font-weight="700" letter-spacing="2.4" fill="#5EEAD4">PT NANU TECH SOLUTION</text>
+      </g>
+      <g>
+        <animate attributeName="opacity" values="0;1" dur="1s" begin="0.15s" fill="freeze"/>
+        <animateTransform attributeName="transform" type="translate" values="0 22;0 0" dur="1s" begin="0.15s" fill="freeze"/>
+        <text x="54" y="178" font-size="96" font-weight="800" letter-spacing="-2" fill="url(#nameGrad)">NANU</text>
+        <text x="58" y="218" font-size="30" font-weight="700" fill="#2DD4BF">Full-Stack Developer</text>
+        <text x="58" y="250" font-size="18" fill="#9FB3C8">Laravel Specialist · Sumba, NTT</text>
+      </g>
+      <g font-size="14.5" font-weight="700">
+        <animate attributeName="opacity" values="0;1" dur="1s" begin="0.35s" fill="freeze"/>
+        <animateTransform attributeName="transform" type="translate" values="0 18;0 0" dur="1s" begin="0.35s" fill="freeze"/>
+        <rect x="58" y="282" width="212" height="38" rx="19" fill="#10B981"/>
+        <circle cx="80" cy="301" r="5" fill="#FFFFFF"><animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/></circle>
+        <text x="94" y="306" fill="#FFFFFF">Open for Freelance</text>
+        <rect x="284" y="282" width="238" height="38" rx="19" fill="none" stroke="#5EEAD4" stroke-opacity=".65" stroke-width="1.5"/>
+        <text x="306" y="306" fill="#CCFBF1">nanutechsolution.com</text>
+      </g>
+    </g>
+
+    <!-- front wave -->
+    <path d="M0 402 C75 382 150 422 225 402 S375 382 450 402 S600 382 675 402 S825 382 900 402 S1050 382 1125 402 S1275 382 1350 402 S1500 382 1575 402 S1725 382 1800 402 L1800 420 L0 420 Z" fill="#2DD4BF" fill-opacity=".10">
+      <animateTransform attributeName="transform" type="translate" values="-450 0;0 0" dur="16s" repeatCount="indefinite"/>
+    </path>
+
+    <rect width="1200" height="420" fill="url(#vig)"/>
+    <rect x="1" y="1" width="1198" height="418" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity=".09"/>
+  </g>
+</svg>
